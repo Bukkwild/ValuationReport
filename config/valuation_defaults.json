@@ -1,0 +1,36 @@
+{
+  "risk_free_rate": 0.043,
+  "equity_risk_premium": 0.055,
+  "default_tax_rate": 0.21,
+  "small_company_premium_tiers": {
+    "micro":  { "revenue_max": 5000000,   "premium": 0.06 },
+    "small":  { "revenue_max": 25000000,  "premium": 0.04 },
+    "mid":    { "revenue_max": 100000000, "premium": 0.02 },
+    "large":  { "revenue_max": null,      "premium": 0.00 }
+  },
+  "dlom_ranges": {
+    "pre_revenue":  { "min": 0.30, "max": 0.50 },
+    "early_stage":  { "min": 0.25, "max": 0.40 },
+    "growth":       { "min": 0.15, "max": 0.30 },
+    "mature":       { "min": 0.10, "max": 0.20 }
+  },
+  "complexity_multipliers": {
+    "1": 1.0,
+    "2": 1.3,
+    "3": 1.6,
+    "4": 2.0,
+    "5": 2.5
+  },
+  "typical_royalty_rates": {
+    "enterprise_saas": 0.05,
+    "consumer_saas": 0.03,
+    "platform_api": 0.07,
+    "data_analytics": 0.08
+  },
+  "margin_convergence_years": 7,
+  "deceleration_rate": 0.85,
+  "default_forecast_years": 10,
+  "default_terminal_growth": 0.03,
+  "default_exit_multiple": 10.0,
+  "procurement_friction_pct": 0.05
+}

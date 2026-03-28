@@ -1,0 +1,31 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    volumes:
+      - ./backend/app:/app/app
+      - ./core:/core
+      - ./config:/config
+      - db-data:/data
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8001 --reload
+
+  frontend:
+    build: !reset null
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+      - frontend-modules:/app/node_modules
+    ports:
+      - "3000:5173"
+    environment:
+      - VITE_API_URL=
+      - VITE_PROXY_TARGET=http://backend:8001
+    command: sh -c "npm ci || npm install && npm run dev"
+    depends_on:
+      - backend
+
+volumes:
+  db-data:
+  frontend-modules:
